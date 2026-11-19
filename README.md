@@ -43,15 +43,15 @@ Additional features such as health checks, traffic log management, and FortiView
     <tbody>
         <tr>
             <td>FortiADC Ingress Controller</td>
-			<td>3.0.0</td>
 			<td>3.1.0</td>
 			<td>3.2.0</td>
+			<td>3.2.1</td>
         </tr>
         <tr>
             <td>Kubernetes</td>
-			<td>1.19.8-1.33.x</td>
 			<td>1.19.8-1.35.x</td>
 			<td>1.19.8-1.36.x</td>
+			<td>1.19.8-1.37.x</td>
         </tr>
         <tr>
             <td>FortiADC</td>
@@ -161,6 +161,9 @@ https://cert-manager.io/docs/installation/
 
     helm install --devel --debug first-release --namespace fortiadc-ingress --create-namespace --wait fortiadc-kubernetes-controller/fadc-k8s-ctrl
 
+> [!NOTE]
+> Controller debug logging is disabled by default. In 3.2.1, add `--set controller.debug=true` to the Helm install or upgrade command to enable it; use `false` to disable it. Changing this setting restarts the controller pod. Helm's `--debug` only controls Helm output; ADC API logs are controlled separately by `fortiadc-ctrl-log`.
+
 ## Check the installation
 
     helm history -n fortiadc-ingress first-release
@@ -185,10 +188,10 @@ Check the log of the FortiADC Kubernetes Controller.
 
 3.1.x charts do not contain the Gateway API CRDs, so a plain `helm upgrade` to 3.2.x will leave the cluster without the `GatewayClass` / `Gateway` / `HTTPRoute` CRDs. The controller pod will fail to register the Gateway API informers on startup. Install the Gateway API CRDs **before** running `helm upgrade`:
 
-    # 1. Install the Gateway API CRDs shipped with the 3.2.x chart
-    kubectl apply -f https://raw.githubusercontent.com/fortiWeb-fortiADC/fortiadc-kubernetes-controller/main/charts/fadc-k8s-ctrl-3.2.0/crds/gatewayclass.yaml
-    kubectl apply -f https://raw.githubusercontent.com/fortiWeb-fortiADC/fortiadc-kubernetes-controller/main/charts/fadc-k8s-ctrl-3.2.0/crds/gateway.yaml
-    kubectl apply -f https://raw.githubusercontent.com/fortiWeb-fortiADC/fortiadc-kubernetes-controller/main/charts/fadc-k8s-ctrl-3.2.0/crds/httproute.yaml
+    # 1. Install the Gateway API CRDs shipped with the 3.2.1 chart
+    kubectl apply -f https://raw.githubusercontent.com/fortiWeb-fortiADC/fortiadc-kubernetes-controller/main/charts/fadc-k8s-ctrl-3.2.1/crds/gatewayclass.yaml
+    kubectl apply -f https://raw.githubusercontent.com/fortiWeb-fortiADC/fortiadc-kubernetes-controller/main/charts/fadc-k8s-ctrl-3.2.1/crds/gateway.yaml
+    kubectl apply -f https://raw.githubusercontent.com/fortiWeb-fortiADC/fortiadc-kubernetes-controller/main/charts/fadc-k8s-ctrl-3.2.1/crds/httproute.yaml
 
     # 2. Verify the CRDs are established before upgrading
     kubectl wait --for=condition=Established crd/gatewayclasses.gateway.networking.k8s.io crd/gateways.gateway.networking.k8s.io crd/httproutes.gateway.networking.k8s.io --timeout=120s

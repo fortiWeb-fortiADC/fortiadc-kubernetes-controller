@@ -1,6 +1,11 @@
 {{- if and (not .Values.webhook.useCertManager) (not .Values.webhook.tlsSecretName) }}
 {{- fail "If webhook.useCertManager is false, you must provide webhook.tlsSecretName to use an existing Secret." }}
 {{- end }}
+{{- if hasKey .Values.controller "debug" }}
+{{- if not (kindIs "bool" .Values.controller.debug) }}
+{{- fail "controller.debug must be a boolean (true or false)" }}
+{{- end }}
+{{- end }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -57,6 +62,8 @@ spec:
             - name: temp-storage
               mountPath: /apptmp
           env:
+          - name: FADC_CONTROLLER_DEBUG
+            value: {{ .Values.controller.debug | default false | quote }}
           - name: VirtualServerNatSrcPool
             value: {{ .Values.parameters.virtualServerNatSrcPool }}
           - name: VirtualServerWafProfile

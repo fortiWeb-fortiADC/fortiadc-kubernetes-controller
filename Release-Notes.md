@@ -1,5 +1,23 @@
 # FortiADC Kubernetes Controller Release Notes
 
+## 3.2.1
+
+### What's New
+
+1. Support Kubernetes versions up to 1.37.
+2. Faster Gateway and HTTPRoute deployment with fewer duplicate configuration transfers and status updates.
+3. Reduced service disruption during Controller restarts by preserving existing managed virtual servers (VSs).
+4. Reduced service disruption during applicable Ingress and VirtualServer updates by updating existing VSs on the same FortiADC and VDOM.
+5. Pair with FortiADC 8.0.5 for further improvements during Controller restarts and configuration synchronization:
+   ingress tag-only updates avoid VS reconfiguration, and routing conditions and pool members are updated without
+   clearing their lists when entry identifiers and order remain unchanged. Pool members must also retain the same backend server and port.
+6. Added the Helm `controller.debug` option (default: disabled) for controller diagnostics, independently of `fortiadc-ctrl-log` API logging. Changing this startup option rolls the controller pod. Resource operation summaries remain visible without debug logging.
+
+### Resolved Issues
+
+1. Fixed incorrect duplicate detection for Ingress and VirtualServer resources using the same virtual server IP with different ports in the same namespace. This applies to the `virtual-server-ip` and `virtual-server-port` annotations under Ingress `metadata.annotations`, and VirtualServer `spec.address` and `spec.port`.
+2. Fixed hostname matching for requests containing a port, such as `app.example.com:8080`.
+
 ## 3.2.0
 ### What's New
 1. Support Kubernetes version to 1.36

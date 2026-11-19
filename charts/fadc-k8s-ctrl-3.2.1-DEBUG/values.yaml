@@ -5,7 +5,7 @@
 image:
   repository: fortinet/qa-fortiadc-ingress-new
   pullPolicy: IfNotPresent
-  tag: "3.2.0.157"
+  tag: "3.2.1.158"
 
 nameOverride: ""
 fullnameOverride: ""
@@ -36,6 +36,9 @@ affinity: {}
 
 # Define Ingress Class for FortiADC Kubernetes Controller
 controller:
+  # Controller diagnostics only; ADC API logs use fortiadc-ctrl-log independently.
+  # Changing this startup setting rolls the controller pod.
+  debug: false
   ingressClassResource:
     name: "fadc-ingress-controller"
     enabled: true
