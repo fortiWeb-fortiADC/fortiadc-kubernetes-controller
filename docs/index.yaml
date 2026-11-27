@@ -2,19 +2,19 @@ apiVersion: v1
 entries:
   fadc-k8s-ctrl:
   - apiVersion: v2
-    appVersion: 3.2.1-158
-    created: "2026-11-19T15:27:33.602551463-08:00"
+    appVersion: 3.2.1-159
+    created: "2026-11-26T23:46:26.180466156-08:00"
     description: A Helm chart for FortiADC Kubernetes Controller
-    digest: 72d590d5cfd4a12e70ed6e98e65c47e46112fe74fa825902bbc9d44e63c6b52c
+    digest: 527608cd2106b3425cda2ded036c33960ac301ecee09883fcaf443326968e3d4
     kubeVersion: '>= 1.19.8-0, <= 1.37-0'
     name: fadc-k8s-ctrl
     type: application
     urls:
-    - https://github.com/fortiWeb-fortiADC/fortiadc-kubernetes-controller/raw/main/docs/fadc-k8s-ctrl-3.2.1-158.tgz
-    version: 3.2.1-158
+    - https://github.com/fortiWeb-fortiADC/fortiadc-kubernetes-controller/raw/main/docs/fadc-k8s-ctrl-3.2.1-159.tgz
+    version: 3.2.1-159
   - apiVersion: v2
     appVersion: 3.2.0
-    created: "2026-11-19T15:27:33.592825059-08:00"
+    created: "2026-11-26T23:46:26.169711919-08:00"
     description: A Helm chart for FortiADC Kubernetes Controller
     digest: f21a414d2d2fce1f7087cde3f95fa8fba72142ea77c1e4b5bb926a6a6aec1178
     kubeVersion: '>= 1.19.8-0, <= 1.36-0'
@@ -25,7 +25,7 @@ entries:
     version: 3.2.0
   - apiVersion: v2
     appVersion: 3.1.0
-    created: "2026-11-19T15:27:33.58722881-08:00"
+    created: "2026-11-26T23:46:26.162350549-08:00"
     description: A Helm chart for FortiADC Kubernetes Controller
     digest: bd63c234aa182991f3cfa986593fee069f79e50b9c416782150d02827d3649ce
     kubeVersion: '>= 1.19.8-0, <= 1.35-0'
@@ -36,7 +36,7 @@ entries:
     version: 3.1.0
   - apiVersion: v3
     appVersion: 3.0.0
-    created: "2026-11-19T15:27:33.586248211-08:00"
+    created: "2026-11-26T23:46:26.159949739-08:00"
     description: A Helm chart for FortiADC Kubernetes Controller
     digest: ddc0f2f9248755e6011158da5c3abaf85c98aacac17801e8a901be741dbe9a07
     kubeVersion: '>= 1.19.8-0, <= 1.33-0'
@@ -47,7 +47,7 @@ entries:
     version: 3.0.0
   - apiVersion: v2
     appVersion: 2.0.3
-    created: "2026-11-19T15:27:33.585473664-08:00"
+    created: "2026-11-26T23:46:26.15773339-08:00"
     description: A Helm chart for FortiADC Ingress Controller
     digest: 281a1c3db66e00c4fd95b43f07f3a02f30b356bba544e98b697ae41edbc3da2c
     kubeVersion: '>= 1.19.8-0, <= 1.32-0'
@@ -58,7 +58,7 @@ entries:
     version: 2.0.3
   - apiVersion: v2
     appVersion: 2.0.1
-    created: "2026-11-19T15:27:33.582397108-08:00"
+    created: "2026-11-26T23:46:26.153947739-08:00"
     description: A Helm chart for FortiADC Ingress Controller
     digest: 55676629a6ca96e5b740e46a0489566ae6571dd7bfa5c1070aebfd36e24a5117
     kubeVersion: '>= 1.19.8-0, <= 1.28-0'
@@ -69,7 +69,7 @@ entries:
     version: 2.0.1
   - apiVersion: v2
     appVersion: 2.0.0
-    created: "2026-11-19T15:27:33.581868407-08:00"
+    created: "2026-11-26T23:46:26.153423409-08:00"
     description: A Helm chart for FortiADC Ingress Controller
     digest: 82c6439541f4182ad4a19094e2ed0d41bca903de345ab0102b22735ff4e35cbc
     kubeVersion: '>= 1.19.8-0, <= 1.27-0'
@@ -80,7 +80,7 @@ entries:
     version: 2.0.0
   - apiVersion: v2
     appVersion: 1.0.2
-    created: "2026-11-19T15:27:33.581289556-08:00"
+    created: "2026-11-26T23:46:26.152896629-08:00"
     description: A Helm chart for FortiADC Ingress Controller
     digest: 909e43e988491ffbc1c28362e6b2a363c1a4dc04b2eee541922fa4c4ee2cc855
     kubeVersion: '>= 1.19.8-0, <= 1.27-0'
@@ -91,7 +91,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: 1.0.1
-    created: "2026-11-19T15:27:33.580817329-08:00"
+    created: "2026-11-26T23:46:26.152410903-08:00"
     description: A Helm chart for FortiADC Ingress Controller
     digest: 2f44ff7c32e02347063885d524d658f946dcccf5b738e9c255825b17e89aaf74
     kubeVersion: '>= 1.19.8-0, <= 1.24-0'
@@ -102,7 +102,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-11-19T15:27:33.5803256-08:00"
+    created: "2026-11-26T23:46:26.151923205-08:00"
     description: A Helm chart for FortiADC Ingress Controller
     digest: 61d443ca6fd89bb47d156a34c7d19d3a9654bf18736631e3ba340cdf4724a0ce
     kubeVersion: '>= 1.19.8-0, <= 1.23-0'
@@ -111,4 +111,4 @@ entries:
     urls:
     - https://github.com/fortiWeb-fortiADC/fortiadc-kubernetes-controller/raw/main/docs/fadc-k8s-ctrl-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-19T15:27:33.579440442-08:00"
+generated: "2026-11-26T23:46:26.151128879-08:00"
