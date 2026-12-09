@@ -5,7 +5,7 @@
 image:
   repository: fortinet/qa-fortiadc-ingress-new
   pullPolicy: IfNotPresent
-  tag: "3.2.1.160"
+  tag: "3.2.1.161"
 
 nameOverride: ""
 fullnameOverride: ""
